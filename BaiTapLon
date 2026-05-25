@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nhật ký Đọc sách & Phát triển Tri thức</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --pastel-blue-dark: #4A7C59; 
+            --pastel-blue: #A8DADC;      
+            --pastel-blue-light: #F1FAEE;
+            --pastel-text: #1D3557;       
+            --pastel-accent: #E63946;     
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--pastel-blue-light);
+            color: var(--pastel-text);
+        }
+
+        .tab-content {
+            display: none;
+        }
+        .tab-content.active {
+            display: block;
+        }
+
+        .navbar-pastel {
+            background-color: #ffffff;
+            box-shadow: 0 4px 15px rgba(168, 218, 220, 0.2);
+            border-bottom: 2px solid var(--pastel-blue);
+        }
+        .navbar-pastel .nav-link {
+            color: var(--pastel-text);
+            font-weight: 600;
+            margin: 0 5px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+        .navbar-pastel .nav-link.active, .navbar-pastel .nav-link:hover {
+            background-color: var(--pastel-blue);
+            color: #ffffff !important;
+        }
+
+        .card-genre {
+            border: none;
+            border-radius: 16px;
+            background: #ffffff;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.03);
+            transition: transform 0.3s;
+        }
+        .card-genre:hover {
+            transform: translateY(-5px);
+        }
+
+        .carousel-item img {
+            height: 450px;
+            object-fit: cover;
+            border-radius: 20px;
+        }
+
+        .form-control, .form-select {
+            border-radius: 10px;
+            border: 1.5px solid rgba(168, 218, 220, 0.5);
+        }
+        .form-control:focus, .form-select:focus {
+            border-color: var(--pastel-blue);
+            box-shadow: 0 0 0 0.25rem rgba(168, 218, 220, 0.25);
+        }
+        .btn-pastel {
+            background-color: var(--pastel-blue);
+            color: white;
+            font-weight: 600;
+            border: none;
+            border-radius: 10px;
+            padding: 10px 20px;
+            transition: 0.3s;
+        }
+        .btn-pastel:hover {
+            background-color: #8ec5c7;
+            color: white;
+        }
+
+        .personal-zone img {
+            border-radius: 20px;
+            border: 5px solid #fff;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+        }
+
+        pre {
+            background: #282c34;
+            color: #abb2bf;
+            padding: 15px;
+            border-radius: 12px;
+            font-family: 'Courier New', Courier, monospace;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-pastel sticky-top py-3">
+        <div class="container">
+            <a class="navbar-brand fw-bold text-uppercase" href="#" style="color: var(--pastel-text);">
+                <i class="fa-solid fa-book-open-reader me-2"></i>My Book Diary
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse justify-content-end" id="navbarNav">
+                <ul class="navbar-nav gap-2">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="#" onclick="switchTab('home-tab', this)"><i class="fa-solid fa-house me-1"></i> Trang Chủ</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="switchTab('manage-tab', this)"><i class="fa-solid fa-bookmark me-1"></i> Quản Lý Sách</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="switchTab('debug-tab', this)"><i class="fa-solid fa-bug me-1"></i> Trang Debug</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container my-5">
+        
+        <div id="home-tab" class="tab-content active">
+            <div class="row g-4 mb-5">
+                <div class="col-lg-8">
+                    <div id="bookCarousel" class="carousel slide shadow-sm" data-bs-ride="carousel">
+                        <div class="carousel-inner">
+                            <div class="carousel-item active">
+                                <img src="https://sachnoi.cc/wp-content/uploads/2020/12/Dac-Nhan-Tam-Dale-Carnegie-audio-book-sach-noi-sachnoi.cc2_.jpg" class="d-block w-100" alt="Book 1">
+                                <div class="carousel-caption d-none d-md-block" style="background: rgba(0,0,0,0.4); border-radius: 12px;">
+                                    <h5>Đắc Nhân Tâm</h5>
+                                    <p>Cuốn sách làm thay đổi cuộc đời hàng triệu người.</p>
+                                </div>
+                            </div>
+                            <div class="carousel-item">
+                                <img src="https://huongnguyentt.vn/wp-content/uploads/2022/07/nha-gia-kim-2.jpg" class="d-block w-100" alt="Book 2">
+                                <div class="carousel-caption d-none d-md-block" style="background: rgba(0,0,0,0.4); border-radius: 12px;">
+                                    <h5>Nhà Giả Kim</h5>
+                                    <p>Hành trình đi tìm kho báu và tiếng gọi của vận mệnh.</p>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="carousel-control-prev" type="button" data-bs-target="#bookCarousel" data-bs-slide="prev">
+                            <span class="carousel-control-prev-icon"></span>
+                        </button>
+                        <button class="carousel-control-next" type="button" data-bs-target="#bookCarousel" data-bs-slide="next">
+                            <span class="carousel-control-next-icon"></span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 personal-zone d-flex flex-column justify-content-between">
+                    <div class="card border-0 p-3 bg-white shadow-sm rounded-4 h-100 text-center">
+                        <h6 class="fw-bold mb-3"><i class="fa-solid fa-graduation-cap text-success me-2"></i>Góc Học Tập Sinh Viên</h6>
+                        <img src="https://cdn.discordapp.com/attachments/1439645076753223764/1508355385679937638/IMG_0420.jpg?ex=6a153ceb&is=6a13eb6b&hm=407ea95fa0c8d4ae4105977acf62dd6de88dda04622b0a1cb7097ce82dbc9f02&" alt="Thư viện trường">
+                        <p class="text-muted mt-2 small mb-0">Check-in tại Thư viện trường đại học</p>
+                    </div>
+                </div>
+            </div>
+
+            <h4 class="fw-bold mb-4"><i class="fa-solid fa-chart-pie me-2"></i>Tóm tắt Thể loại đã đọc</h4>
+            <div class="row g-3">
+                <div class="col-md-3">
+                    <div class="card card-genre p-4 text-center border-start border-4 border-info">
+                        <h3 class="fw-bold text-info" id="count-kynang">0</h3>
+                        <p class="text-muted mb-0 fw-medium">Kỹ năng sống</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card card-genre p-4 text-center border-start border-4 border-warning">
+                        <h3 class="fw-bold text-warning" id="count-vanhoc">0</h3>
+                        <p class="text-muted mb-0 fw-medium">Văn học / Tiểu thuyết</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card card-genre p-4 text-center border-start border-4 border-success">
+                        <h3 class="fw-bold text-success" id="count-khoahoc">0</h3>
+                        <p class="text-muted mb-0 fw-medium">Khoa học / Công nghệ</p>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card card-genre p-4 text-center border-start border-4 border-danger">
+                        <h3 class="fw-bold text-danger" id="count-kinhte">0</h3>
+                        <p class="text-muted mb-0 fw-medium">Kinh tế / Kinh doanh</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="manage-tab" class="tab-content">
+            <div class="position-fixed top-0 end-0 p-3" style="z-index: 11">
+                <div id="motSachToast" class="toast align-items-center text-white bg-success border-0 rounded-3 shadow" role="alert" aria-live="assertive" aria-atomic="true">
+                    <div class="d-flex">
+                        <div class="toast-body fw-bold">
+                            <i class="fa-solid fa-trophy me-2"></i>Mọt sách chính hiệu - Tri thức là sức mạnh! 📚
+                        </div>
+                        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast"></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <div class="card border-0 p-4 bg-white shadow-sm rounded-4">
+                        <h5 class="fw-bold mb-4 text-primary"><i class="fa-solid fa-square-plus me-2"></i>Thêm Sách Mới</h5>
+                        <form id="bookForm" onsubmit="handleFormSubmit(event)">
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold">Mã Số Sinh Viên</label>
+                                <input type="text" id="studentId" class="form-control" placeholder="Nhập mã sinh viên" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold">Tên sách</label>
+                                <input type="text" id="bookName" class="form-control" placeholder="Nhập tên sách" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold">Tác giả</label>
+                                <input type="text" id="bookAuthor" class="form-control" placeholder="Nhập tên tác giả" required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold">Số trang đã đọc</label>
+                                <input type="number" id="bookPages" class="form-control" min="1" placeholder="Nhập số trang..." required>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold">Thể loại</label>
+                                <select id="bookGenre" class="form-select" required>
+                                    <option value="" disabled selected>Chọn thể loại...</option>
+                                    <option value="Kỹ năng sống">Kỹ năng sống</option>
+                                    <option value="Văn học / Tiểu thuyết">Văn học / Tiểu thuyết</option>
+                                    <option value="Khoa học / Công nghệ">Khoa học / Công nghệ</option>
+                                    <option value="Kinh tế / Kinh doanh">Kinh tế / Kinh doanh</option>
+                                </select>
+                            </div>
+                            <button type="submit" class="btn btn-pastel w-100 shadow-sm mt-2">
+                                <i class="fa-solid fa-floppy-disk me-2"></i>Lưu Nhật Ký
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="col-lg-8">
+                    <div class="card border-0 p-4 bg-white shadow-sm rounded-4">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h5 class="fw-bold m-0"><i class="fa-solid fa-list-check text-secondary me-2"></i>Danh Sách Đọc Sách</h5>
+                            <span class="badge bg-secondary p-2 rounded-3 fs-6">Tổng số trang: <span id="total-pages-badge">0</span></span>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table table-hover align-middle" id="bookTable">
+                                <thead class="table-light">
+                                    <tr>
+                                        <th>MSSV Nhập</th>
+                                        <th>Tên Sách</th>
+                                        <th>Tác Giả</th>
+                                        <th>Thể Loại</th>
+                                        <th class="text-end">Số Trang</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="bookTableBody">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="debug-tab" class="tab-content">
+            <div class="card border-0 p-4 bg-white shadow-sm rounded-4">
+                <h4 class="fw-bold mb-4 text-danger"><i class="fa-solid fa-bug-slash me-2"></i>Bài Tập Debug & Sửa Lỗi</h4>
+                
+                <h6 class="fw-bold text-muted">1. Đoạn mã lỗi nguyên văn từ đề bài:</h6>
+                <pre><code>function getTotal(arr) (
+const sum = arr.reduce((acc, curr) => /
+acc + curr.amount;
+3, 0); return sum;</code></pre>
+
+                <h6 class="fw-bold text-success mt-4">2. Đoạn mã hoàn chỉnh sau khi đã được sửa lỗi kèm chú thích chi tiết:</h6>
+                <pre><code class="text-info">function getTotal(arr) { 
+  Lỗi 1: Thay đổi dấu mở ngoặc đơn '（' thành '{' để đúng cú pháp khối lệnh.
+    const sum = arr.reduce((acc, curr) => { 
+  Lỗi 2: Xóa ký tự gạch chéo lỗi '/' ở cuối hàm arrow function.
+  Lỗi 3: Thêm dấu ngoặc nhọn '{' cho arrow function.
+        return acc + curr.amount; 
+  Lỗi 4: Bắt buộc phải có từ khóa 'return'.
+    }, 0); 
+  Lỗi 5: Đổi ký tự lỗi '3' thành dấu đóng ngoặc nhọn '}' của reduce.
+    return sum;
+} Lỗi 6: Thêm dấu đóng ngoặc nhọn '}' để đóng hoàn chỉnh khối hàm.</code></pre>
+            </div>
+        </div>
+
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        let booksData = [];
+
+        function switchTab(tabId, element) {
+            document.querySelectorAll('.tab-content').forEach(tab => tab.classList.remove('active'));
+            document.getElementById(tabId).classList.add('active');
+            
+            document.querySelectorAll('.nav-link').forEach(link => link.classList.remove('active'));
+            element.classList.add('active');
+        }
+
+        function handleFormSubmit(e) {
+            e.preventDefault();
+
+            const studentId = document.getElementById('studentId').value.trim();
+            const bookName = document.getElementById('bookName').value.trim();
+            const bookAuthor = document.getElementById('bookAuthor').value.trim();
+            const bookPages = parseInt(document.getElementById('bookPages').value);
+            const bookGenre = document.getElementById('bookGenre').value;
+
+            const newBook = { studentId, bookName, bookAuthor, bookPages, bookGenre };
+
+            const lastChar = studentId.slice(-1); 
+            let isOdd = false;
+
+            if (!isNaN(parseInt(lastChar))) {
+  
+                isOdd = parseInt(lastChar) % 2 !== 0;
+            } else {
+ 
+                isOdd = studentId.length % 2 !== 0;
+            }
+
+            if (isOdd) {
+                booksData.unshift(newBook); 
+            } else {
+                booksData.push(newBook);  
+            }
+
+            renderData();
+            document.getElementById('bookForm').reset();
+        }
+
+        function renderData() {
+            const tableBody = document.getElementById('bookTableBody');
+            tableBody.innerHTML = ''; 
+
+            let totalPages = 0;
+            let genreCounts = {
+                "Kỹ năng sống": 0,
+                "Văn học / Tiểu thuyết": 0,
+                "Khoa học / Công nghệ": 0,
+                "Kinh tế / Kinh doanh": 0
+            };
+
+            booksData.forEach(book => {
+                totalPages += book.bookPages;
+                if(genreCounts[book.bookGenre] !== undefined) {
+                    genreCounts[book.bookGenre]++;
+                }
+
+                const row = `<tr>
+                    <td><span class="badge bg-light text-dark border">${book.studentId}</span></td>
+                    <td class="fw-bold text-secondary">${book.bookName}</td>
+                    <td>${book.bookAuthor}</td>
+                    <td><span class="badge bg-info-subtle text-info-dark">${book.bookGenre}</span></td>
+                    <td class="text-end fw-bold text-success">${book.bookPages} trang</td>
+                </tr>`;
+                tableBody.insertAdjacentHTML('beforeend', row);
+            });
+
+            document.getElementById('total-pages-badge').innerText = totalPages;
+
+            document.getElementById('count-kynang').innerText = genreCounts["Kỹ năng sống"];
+            document.getElementById('count-vanhoc').innerText = genreCounts["Văn học / Tiểu thuyết"];
+            document.getElementById('count-khoahoc').innerText = genreCounts["Khoa học / Công nghệ"];
+            document.getElementById('count-kinhte').innerText = genreCounts["Kinh tế / Kinh doanh"];
+
+            if (totalPages > 500) {
+                const toastEl = document.getElementById('motSachToast');
+                const toast = new bootstrap.Toast(toastEl);
+                toast.show();
+            }
+        }
+    </script>
+</body>
+</html>
